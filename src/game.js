@@ -44,6 +44,7 @@ const state = {
   newAvatarConfig: {},
   shouldApplyNewAvatarConfig: false,
   shouldExportAvatar: false,
+  shouldUseAvatar: false,
   shouldResetView: false,
   thumbnailConfig: {},
   shouldRenderThumbnail: false,
@@ -73,6 +74,9 @@ document.addEventListener(constants.renderThumbnail, (e) => {
 });
 document.addEventListener(constants.exportAvatar, () => {
   state.shouldExportAvatar = true;
+});
+document.addEventListener(constants.useAvatar, () => {
+  state.shouldUseAvatar = true;
 });
 document.addEventListener(constants.resetView, () => {
   state.shouldResetView = true;
@@ -105,6 +109,40 @@ function ensureAvatarNode(category) {
 
 function resetView() {
   state.controls.reset();
+}
+
+async function getUploadUrlForUpload(bytes) {
+  const response = await fetch(`/avatar-upload-url?size=${bytes.length}`);
+  if (!response.ok) {
+    if (response.status === 404) {
+      console.log("Upload URL request failed with 404");
+      return null;
+    }
+    throw new Error(`Upload URL request failed with status ${response.status}`);
+  }
+
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+    const body = await response.json();
+    return body && body.url ? body.url : null;
+  }
+
+  const text = await response.text();
+  return text || null;
+}
+
+async function uploadToUrl(uploadUrl, bytes) {
+  const response = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "model/gltf-binary",
+    },
+    body: bytes,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Zip upload failed with status ${response.status}`);
+  }
 }
 
 function init() {
@@ -378,6 +416,27 @@ function tick(time) {
             state.testExportGroup.add(gltf.scene);
             gltf.scene.position.set(0.5, 0, 0);
           });
+        }
+      });
+    }
+  }
+
+  {
+    if (state.shouldUseAvatar) {
+      state.shouldUseAvatar = false;
+      Object.values(state.idleEyesMixers).forEach((mixer) => {
+        mixer.setTime(0);
+      });
+
+      exportAvatar(state.avatarGroup).then(async ({ glb }) => {
+        const glbBytes = glb instanceof Uint8Array ? glb : new Uint8Array(glb);
+        try {
+          const uploadUrl = await getUploadUrlForUpload(glbBytes);
+          if (uploadUrl) {
+            await uploadToUrl(uploadUrl, glbBytes);
+          }
+        } catch (error) {
+          console.error("Failed to upload avatar", error);
         }
       });
     }

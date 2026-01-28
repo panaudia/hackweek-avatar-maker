@@ -60,21 +60,68 @@ function traverseWithDepth({ object3D, depth = 0, callback, result }) {
 
 const describe = (function () {
   const prefix = "  ";
+  function getUsedBones(skinnedMesh) {
+    const geometry = skinnedMesh.geometry;
+    const skinIndex = geometry && geometry.attributes && geometry.attributes.skinIndex;
+    const skinWeight = geometry && geometry.attributes && geometry.attributes.skinWeight;
+    if (!skinIndex || !skinWeight) return null;
+
+    const indices = skinIndex.array;
+    const weights = skinWeight.array;
+    const used = new Set();
+
+    for (let i = 0; i < weights.length; i++) {
+      if (weights[i] > 0) {
+        const boneIndex = Math.round(indices[i]);
+        used.add(boneIndex);
+      }
+    }
+
+    return Array.from(used).sort((a, b) => a - b);
+  }
+
+  function formatUsedBones(skinnedMesh) {
+    const used = getUsedBones(skinnedMesh);
+    if (!used) return "Used bones: none";
+
+    const bones = skinnedMesh.skeleton && skinnedMesh.skeleton.bones ? skinnedMesh.skeleton.bones : [];
+    const labels = used.map((index) => {
+      const bone = bones[index];
+      const name = bone && bone.name ? bone.name : "unnamed";
+      return `${index}:${name}`;
+    });
+    return `Used bones: ${labels.join(", ")}`;
+  }
+
+  function formatAllBones(skinnedMesh) {
+    const bones = skinnedMesh.skeleton && skinnedMesh.skeleton.bones ? skinnedMesh.skeleton.bones : [];
+    if (!bones.length) return "Skeleton bones: none";
+    const labels = bones.map((bone, index) => `${index}:${bone.name || "unnamed"}`);
+    return `Skeleton bones: ${labels.join(", ")}`;
+  }
+
   return function describe(object3D, indentation) {
     const description = `${object3D.type} | ${object3D.name} | ${JSON.stringify(object3D.userData)}`;
     let firstBone = "";
+    let bonesSummary = "";
     if (object3D.type === "SkinnedMesh") {
       firstBone = "\n"
         .concat(prefix.repeat(indentation))
         .concat("First bone id: ")
         .concat(object3D.skeleton.bones[0].uuid);
+      bonesSummary = "\n"
+        .concat(prefix.repeat(indentation))
+        .concat(formatAllBones(object3D))
+        .concat("\n")
+        .concat(prefix.repeat(indentation))
+        .concat(formatUsedBones(object3D));
     }
     let boneId = "";
     if (object3D.type === "Bone") {
       boneId = "\n".concat(prefix.repeat(indentation)).concat("Bone id: ").concat(object3D.uuid);
     }
 
-    return prefix.repeat(indentation).concat(description).concat(firstBone).concat(boneId);
+    return prefix.repeat(indentation).concat(description).concat(firstBone).concat(bonesSummary).concat(boneId);
   };
 })();
 
