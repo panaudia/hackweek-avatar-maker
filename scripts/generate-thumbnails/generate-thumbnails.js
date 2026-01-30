@@ -62,30 +62,50 @@ if (!argv.dryRun) {
   await page.goto(`http://${host}/?thumbnail`);
 
   async function generateThumbnail(category, part) {
-    await page.evaluate(
-      (constants, category, part) => {
-        const result = document.getElementById(constants.thumbnailResult);
-        if (result) {
-          URL.revokeObjectURL(result.src);
-          result.remove();
-        }
-        window.renderThumbnail(category, part);
-      },
-      constants,
-      category,
-      part
-    );
+    try {
+      await page.evaluate(
+        (constants, category, part) => {
+          const result = document.getElementById(constants.thumbnailResult);
+          if (result) {
+            URL.revokeObjectURL(result.src);
+            result.remove();
+          }
+          window.renderThumbnail(category, part);
+        },
+        constants,
+        category,
+        part
+      );
 
-    const result = await retrySelector(page, `#${constants.thumbnailResult}`);
-    await page.evaluate((result) => result.scrollIntoView(), result);
+      const result = await retrySelector(page, `#${constants.thumbnailResult}`);
 
-    const screenshotParams = { type: "jpeg", quality: 95 };
+      if (!result) {
+        console.error(`  ⚠️  Failed to generate thumbnail for ${part} - element not found after retries`);
+        return false;
+      }
 
-    if (!argv.dryRun) {
-      screenshotParams.path = outputPathFor(part);
+      await page.evaluate((result) => result.scrollIntoView(), result);
+
+      const screenshotParams = { type: "jpeg", quality: 95 };
+
+      if (!argv.dryRun) {
+        screenshotParams.path = outputPathFor(part);
+      }
+
+      await result.screenshot(screenshotParams);
+      return true;
+    } catch (error) {
+      console.error(`  ⚠️  Failed to generate thumbnail for ${part}: ${error.message}`);
+
+      // If execution context was destroyed, reload the page
+      if (error.message.includes('Execution context was destroyed') ||
+          error.message.includes('Target closed')) {
+        console.log('  🔄 Reloading page...');
+        await page.goto(`http://${host}/?thumbnail`);
+      }
+
+      return false;
     }
-
-    await result.screenshot(screenshotParams);
   }
 
   let thumbnailsToGenerate = [];
@@ -122,13 +142,24 @@ if (!argv.dryRun) {
   }
 
   const start = Date.now();
+  let successCount = 0;
+  let failureCount = 0;
+
   for (let i = 0; i < thumbnailsToGenerate.length; i++) {
     const { category, part } = thumbnailsToGenerate[i];
     console.log(`[${i + 1}/${thumbnailsToGenerate.length}] Generating ${category} ${part}`);
-    await generateThumbnail(category, part);
+    const success = await generateThumbnail(category, part);
+    if (success) {
+      successCount++;
+    } else {
+      failureCount++;
+    }
   }
   const elapsedMinutes = (Date.now() - start) / 1000 / 60;
-  console.log(`Generated ${thumbnailsToGenerate.length} thumbnails in ${elapsedMinutes.toFixed(1)} minutes.`);
+  console.log(`\n✅ Generated ${successCount}/${thumbnailsToGenerate.length} thumbnails in ${elapsedMinutes.toFixed(1)} minutes.`);
+  if (failureCount > 0) {
+    console.log(`❌ ${failureCount} thumbnails failed to generate.`);
+  }
 
   if (!argv.noHeadless) {
     await browser.close();

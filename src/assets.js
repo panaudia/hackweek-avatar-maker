@@ -3838,6 +3838,54 @@ export default {
         }
       },
       {
+        "value": "torso_style-1-tshirt-astralis_black",
+        "displayName": "Style 1 Tshirt Astralis",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-astralis_black"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-furia_black",
+        "displayName": "Style 1 Tshirt Furia",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-furia_black"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-mongolz_black",
+        "displayName": "Style 1 Tshirt Mongolz",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-mongolz_black"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-mouz_black",
+        "displayName": "Style 1 Tshirt Mouz",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-mouz_black"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-mouz_white",
+        "displayName": "Style 1 Tshirt Mouz",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-mouz_white"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-navi_black",
+        "displayName": "Style 1 Tshirt Navi",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-navi_black"
+        }
+      },
+      {
         "value": "torso_style-1-tshirt-pride01",
         "displayName": "Style 1 Tshirt Pride01",
         "description": {
@@ -3859,6 +3907,14 @@ export default {
         "description": {
           "Type": "style-1",
           "Outfit": "tshirt-pride03"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-vitality_yellow",
+        "displayName": "Style 1 Tshirt Vitality",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-vitality_yellow"
         }
       },
       {
@@ -3960,6 +4016,54 @@ export default {
         }
       },
       {
+        "value": "torso_style-2-tshirt-astralis_black",
+        "displayName": "Style 2 Tshirt Astralis",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-astralis_black"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-furia_black",
+        "displayName": "Style 2 Tshirt Furia",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-furia_black"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-mongolz_black",
+        "displayName": "Style 2 Tshirt Mongolz",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-mongolz_black"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-mouz_black",
+        "displayName": "Style 2 Tshirt Mouz",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-mouz_black"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-mouz_white",
+        "displayName": "Style 2 Tshirt Mouz",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-mouz_white"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-navi_black",
+        "displayName": "Style 2 Tshirt Navi",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-navi_black"
+        }
+      },
+      {
         "value": "torso_style-2-tshirt-pride01",
         "displayName": "Style 2 Tshirt Pride01",
         "description": {
@@ -3992,6 +4096,14 @@ export default {
         }
       },
       {
+        "value": "torso_style-2-tshirt-vitality_yellow",
+        "displayName": "Style 2 Tshirt Vitality",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-vitality_yellow"
+        }
+      },
+      {
         "value": "torso_style-2-tshirt1-reactor",
         "displayName": "Style 2 Tshirt1 Reactor",
         "description": {
@@ -4021,9 +4133,16 @@ export default {
           "tshirt-1-hubs-white",
           "tshirt-1-moz",
           "tshirt-1-union-jack",
+          "tshirt-astralis_black",
+          "tshirt-furia_black",
+          "tshirt-mongolz_black",
+          "tshirt-mouz_black",
+          "tshirt-mouz_white",
+          "tshirt-navi_black",
           "tshirt-pride01",
           "tshirt-pride02",
           "tshirt-pride03",
+          "tshirt-vitality_yellow",
           "tshirt1-reactor",
           "ugly-christmas-1",
           "waistcoat-and-cravat",
