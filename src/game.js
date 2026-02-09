@@ -11,7 +11,7 @@ import {
   isThumbnailMode,
   findChildrenByType,
 } from "./utils";
-import { renderThumbnail } from "./render-thumbnail";
+import { renderThumbnail, renderFullAvatarThumbnail } from "./render-thumbnail";
 import { combine } from "./mesh-combination";
 import { getMaterialInfo } from "./get-material-info";
 import { urlFor } from "./url-for";
@@ -111,8 +111,8 @@ function resetView() {
   state.controls.reset();
 }
 
-async function getUploadUrlForUpload(bytes) {
-  const response = await fetch(`/avatar-upload-url?size=${bytes.length}`);
+async function getUploadUrlForUpload(format) {
+  const response = await fetch(`/avatar-upload-url?format=${format}`);
   if (!response.ok) {
     if (response.status === 404) {
       console.log("Upload URL request failed with 404");
@@ -131,17 +131,17 @@ async function getUploadUrlForUpload(bytes) {
   return text || null;
 }
 
-async function uploadToUrl(uploadUrl, bytes) {
+async function uploadToUrl(uploadUrl, bytes, contentType = "model/gltf-binary") {
   const response = await fetch(uploadUrl, {
     method: "PUT",
     headers: {
-      "Content-Type": "model/gltf-binary",
+      "Content-Type": contentType,
     },
     body: bytes,
   });
 
   if (!response.ok) {
-    throw new Error(`Zip upload failed with status ${response.status}`);
+    throw new Error(`Upload failed with status ${response.status}`);
   }
 }
 
@@ -396,7 +396,10 @@ function tick(time) {
         mixer.setTime(0);
       });
 
-      exportAvatar(state.avatarGroup).then(({ glb }) => {
+      Promise.all([
+        exportAvatar(state.avatarGroup),
+        renderFullAvatarThumbnail(state.renderer, state.scene, state.avatarGroup)
+      ]).then(([{ glb }, thumbnailBlob]) => {
         const blob = new Blob([glb], { type: "application/octet-stream" });
         const url = URL.createObjectURL(blob);
 
@@ -407,6 +410,14 @@ function tick(time) {
           el.download = "custom_avatar.glb";
           el.click();
           el.remove();
+
+          // Also download thumbnail
+          const thumbEl = document.createElement("a");
+          thumbEl.style.display = "none";
+          thumbEl.href = URL.createObjectURL(thumbnailBlob);
+          thumbEl.download = "custom_avatar_thumbnail.jpg";
+          thumbEl.click();
+          thumbEl.remove();
         }
 
         if (debugConfig.debugExports) {
@@ -428,17 +439,31 @@ function tick(time) {
         mixer.setTime(0);
       });
 
-      exportAvatar(state.avatarGroup).then(async ({ glb }) => {
+      Promise.all([
+        exportAvatar(state.avatarGroup),
+        renderFullAvatarThumbnail(state.renderer, state.scene, state.avatarGroup)
+      ]).then(async ([{ glb }, thumbnailBlob]) => {
         const glbBytes = glb instanceof Uint8Array ? glb : new Uint8Array(glb);
         try {
-          const uploadUrl = await getUploadUrlForUpload(glbBytes);
+          const uploadUrl = await getUploadUrlForUpload("model");
           if (uploadUrl) {
             await uploadToUrl(uploadUrl, glbBytes);
           }
         } catch (error) {
           console.error("Failed to upload avatar", error);
         }
+
+        try {
+          const thumbnailUploadUrl = await getUploadUrlForUpload("thumbnail");
+          if (thumbnailUploadUrl) {
+            const thumbnailBytes = new Uint8Array(await thumbnailBlob.arrayBuffer());
+            await uploadToUrl(thumbnailUploadUrl, thumbnailBytes, "image/jpeg");
+          }
+        } catch (error) {
+          console.error("Failed to upload thumbnail", error);
+        }
       });
+
     }
   }
 

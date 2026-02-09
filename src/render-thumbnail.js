@@ -81,3 +81,50 @@ export function renderThumbnail(renderer, scene, gltfScene, categoryName, partVa
     result.src = URL.createObjectURL(blob);
   });
 }
+
+export function renderFullAvatarThumbnail(renderer, scene, avatarGroup, size = 512, quality = 0.95) {
+  return new Promise((resolve, reject) => {
+    try {
+      // Create a temporary scene for rendering
+      const tempScene = new THREE.Scene();
+      tempScene.background = scene.background;
+      tempScene.environment = scene.environment;
+
+      // Clone the avatar to avoid modifying the original
+      const avatarClone = avatarGroup.clone(true);
+      tempScene.add(avatarClone);
+
+      // Set renderer size
+      renderer.setSize(size, size);
+
+      // Calculate bounding box for camera positioning
+      const box = new THREE.Box3().setFromObject(avatarClone);
+      const center = box.getCenter(new THREE.Vector3());
+      const boxSize = box.getSize(new THREE.Vector3());
+
+      // Position camera to frame the full avatar
+      const maxDim = Math.max(boxSize.x, boxSize.y);
+      const fov = 50;
+      const cameraZ = Math.abs(maxDim / 2 / Math.tan((fov * Math.PI) / 180 / 2)) * 1.5;
+
+      const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 1000);
+      camera.position.set(center.x, center.y, center.z + cameraZ);
+      camera.lookAt(center);
+
+      // Render the scene
+      renderer.render(tempScene, camera);
+
+      // Convert to blob
+      renderer.domElement.toBlob((blob) => {
+        if (blob) {
+          resolve(blob);
+        } else {
+          reject(new Error('Failed to generate thumbnail blob'));
+        }
+      }, 'image/jpeg', quality);
+
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
