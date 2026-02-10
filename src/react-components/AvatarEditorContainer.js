@@ -21,7 +21,7 @@ export function AvatarEditorContainer() {
   const debouncedSetHoveredConfig = useCallback(debounce(setHoveredConfig), [setHoveredConfig]);
   const [canvasUrl, setCanvasUrl] = useState(null);
 
-  const initialConfig = generateRandomConfig(assets);
+  const initialConfig = window.__initialAvatarConfig || generateRandomConfig(assets);
   const [avatarConfig, setAvatarConfig] = useState(initialConfig);
   const [tipState, setTipState] = useState({ visible: false, text: "", top: 0, left: 0 });
 

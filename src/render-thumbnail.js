@@ -47,8 +47,9 @@ function shouldBisect(categoryName, partValue) {
 }
 
 export function renderThumbnail(renderer, scene, gltfScene, categoryName, partValue) {
+  const prevSize = renderer.getSize(new THREE.Vector2());
   const thumbnailSize = 128;
-  renderer.setSize(thumbnailSize, thumbnailSize);
+  renderer.setSize(thumbnailSize, thumbnailSize, false);
 
   const angle = -Math.PI / 6;
   const meshes = findChildrenByType(gltfScene, "SkinnedMesh");
@@ -75,6 +76,7 @@ export function renderThumbnail(renderer, scene, gltfScene, categoryName, partVa
   renderer.render(scene, camera);
 
   renderer.domElement.toBlob((blob) => {
+    renderer.setSize(prevSize.x, prevSize.y, false);
     const result = document.createElement("img");
     result.id = constants.thumbnailResult;
     document.body.append(result);
@@ -83,6 +85,7 @@ export function renderThumbnail(renderer, scene, gltfScene, categoryName, partVa
 }
 
 export function renderFullAvatarThumbnail(renderer, scene, avatarGroup, size = 512, quality = 0.95) {
+  const prevSize = renderer.getSize(new THREE.Vector2());
   return new Promise((resolve, reject) => {
     try {
       // Create a temporary scene for rendering
@@ -95,7 +98,7 @@ export function renderFullAvatarThumbnail(renderer, scene, avatarGroup, size = 5
       tempScene.add(avatarClone);
 
       // Set renderer size
-      renderer.setSize(size, size);
+      renderer.setSize(size, size, false);
 
       // Calculate bounding box for camera positioning
       const box = new THREE.Box3().setFromObject(avatarClone);
@@ -114,8 +117,9 @@ export function renderFullAvatarThumbnail(renderer, scene, avatarGroup, size = 5
       // Render the scene
       renderer.render(tempScene, camera);
 
-      // Convert to blob
+      // Convert to blob, then restore renderer size
       renderer.domElement.toBlob((blob) => {
+        renderer.setSize(prevSize.x, prevSize.y, false);
         if (blob) {
           resolve(blob);
         } else {
@@ -124,6 +128,7 @@ export function renderFullAvatarThumbnail(renderer, scene, avatarGroup, size = 5
       }, 'image/jpeg', quality);
 
     } catch (error) {
+      renderer.setSize(prevSize.x, prevSize.y, false);
       reject(error);
     }
   });

@@ -462,6 +462,16 @@ function tick(time) {
         } catch (error) {
           console.error("Failed to upload thumbnail", error);
         }
+
+        try {
+          await fetch("/avatar-config", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(state.newAvatarConfig),
+          });
+        } catch (error) {
+          console.error("Failed to save avatar config", error);
+        }
       });
 
     }
