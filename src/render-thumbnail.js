@@ -46,6 +46,17 @@ function shouldBisect(categoryName, partValue) {
   return assets[categoryName].bisectInThumbnail || part.bisectInThumbnail;
 }
 
+function dataURLtoBlob(dataURL) {
+  const parts = dataURL.split(",");
+  const mime = parts[0].match(/:(.*?);/)[1];
+  const bytes = atob(parts[1]);
+  const array = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) {
+    array[i] = bytes.charCodeAt(i);
+  }
+  return new Blob([array], { type: mime });
+}
+
 export function renderThumbnail(renderer, scene, gltfScene, categoryName, partValue) {
   const prevSize = renderer.getSize(new THREE.Vector2());
   const thumbnailSize = 128;
@@ -75,61 +86,49 @@ export function renderThumbnail(renderer, scene, gltfScene, categoryName, partVa
 
   renderer.render(scene, camera);
 
-  renderer.domElement.toBlob((blob) => {
-    renderer.setSize(prevSize.x, prevSize.y, false);
-    const result = document.createElement("img");
-    result.id = constants.thumbnailResult;
-    document.body.append(result);
-    result.src = URL.createObjectURL(blob);
-  });
+  const dataURL = renderer.domElement.toDataURL();
+
+  renderer.setSize(prevSize.x, prevSize.y, false);
+
+  const result = document.createElement("img");
+  result.id = constants.thumbnailResult;
+  document.body.append(result);
+  result.src = dataURL;
 }
 
 export function renderFullAvatarThumbnail(renderer, scene, avatarGroup, size = 512, quality = 0.95) {
   const prevSize = renderer.getSize(new THREE.Vector2());
-  return new Promise((resolve, reject) => {
-    try {
-      // Create a temporary scene for rendering
-      const tempScene = new THREE.Scene();
-      tempScene.background = scene.background;
-      tempScene.environment = scene.environment;
+  try {
+    const tempScene = new THREE.Scene();
+    tempScene.background = scene.background;
+    tempScene.environment = scene.environment;
 
-      // Clone the avatar to avoid modifying the original
-      const avatarClone = avatarGroup.clone(true);
-      tempScene.add(avatarClone);
+    const avatarClone = avatarGroup.clone(true);
+    tempScene.add(avatarClone);
 
-      // Set renderer size
-      renderer.setSize(size, size, false);
+    renderer.setSize(size, size, false);
 
-      // Calculate bounding box for camera positioning
-      const box = new THREE.Box3().setFromObject(avatarClone);
-      const center = box.getCenter(new THREE.Vector3());
-      const boxSize = box.getSize(new THREE.Vector3());
+    const box = new THREE.Box3().setFromObject(avatarClone);
+    const center = box.getCenter(new THREE.Vector3());
+    const boxSize = box.getSize(new THREE.Vector3());
 
-      // Position camera to frame the full avatar
-      const maxDim = Math.max(boxSize.x, boxSize.y);
-      const fov = 50;
-      const cameraZ = Math.abs(maxDim / 2 / Math.tan((fov * Math.PI) / 180 / 2)) * 1.5;
+    const maxDim = Math.max(boxSize.x, boxSize.y);
+    const fov = 50;
+    const cameraZ = Math.abs(maxDim / 2 / Math.tan((fov * Math.PI) / 180 / 2)) * 1.5;
 
-      const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 1000);
-      camera.position.set(center.x, center.y, center.z + cameraZ);
-      camera.lookAt(center);
+    const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 1000);
+    camera.position.set(center.x, center.y, center.z + cameraZ);
+    camera.lookAt(center);
 
-      // Render the scene
-      renderer.render(tempScene, camera);
+    renderer.render(tempScene, camera);
 
-      // Convert to blob, then restore renderer size
-      renderer.domElement.toBlob((blob) => {
-        renderer.setSize(prevSize.x, prevSize.y, false);
-        if (blob) {
-          resolve(blob);
-        } else {
-          reject(new Error('Failed to generate thumbnail blob'));
-        }
-      }, 'image/jpeg', quality);
+    const dataURL = renderer.domElement.toDataURL("image/jpeg", quality);
 
-    } catch (error) {
-      renderer.setSize(prevSize.x, prevSize.y, false);
-      reject(error);
-    }
-  });
+    renderer.setSize(prevSize.x, prevSize.y, false);
+
+    return Promise.resolve(dataURLtoBlob(dataURL));
+  } catch (error) {
+    renderer.setSize(prevSize.x, prevSize.y, false);
+    return Promise.reject(error);
+  }
 }

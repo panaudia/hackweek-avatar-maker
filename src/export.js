@@ -308,6 +308,8 @@ function cloneIntoSplitAvatar(avatarGroup) {
 
   const bodyGroup = new THREE.Group();
   bodyGroup.name = "Body";
+  const bodyContents = new THREE.Group();
+  bodyContents.name = "BodyContents";
   const headGroup = new THREE.Group();
   headGroup.name = "HeadContents";
 
@@ -326,14 +328,14 @@ function cloneIntoSplitAvatar(avatarGroup) {
       if (clone) headGroup.add(clone);
     } else if (classification === "body") {
       const clone = cloneMeshForSkeleton(mesh, bodySkeletonInfo);
-      if (clone) bodyGroup.add(clone);
+      if (clone) bodyContents.add(clone);
     } else if (debugConfig.debugAvatarStructure) {
       console.warn("Skipping skinned mesh during split export", mesh.name, Array.from(usedBoneNames));
     }
   }
 
   if (bodySkeletonInfo.root) {
-    bodyGroup.add(bodySkeletonInfo.root);
+    bodyContents.add(bodySkeletonInfo.root);
   }
   if (headSkeletonInfo.root) {
     headGroup.add(headSkeletonInfo.root);
@@ -360,6 +362,7 @@ function cloneIntoSplitAvatar(avatarGroup) {
   }
 
   headPivot.add(headGroup);
+  bodyGroup.add(bodyContents);
   clonedAvatarRoot.add(bodyGroup);
   clonedAvatarRoot.add(headPivot);
   clonedScene.add(clonedAvatarRoot);

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
 import constants from "../constants";
-import { generateWave } from "../utils";
 import { ToolbarContainer } from "./ToolbarContainer";
 import { ButtonTip } from "./ButtonTip";
 import { AvatarPreviewContainer } from "./AvatarPreviewContainer";
@@ -19,8 +18,6 @@ export function AvatarEditorContainer() {
   const [assets, setAssets] = useState(initialAssets);
   const [hoveredConfig, setHoveredConfig] = useState({});
   const debouncedSetHoveredConfig = useCallback(debounce(setHoveredConfig), [setHoveredConfig]);
-  const [canvasUrl, setCanvasUrl] = useState(null);
-
   const initialConfig = window.__initialAvatarConfig || generateRandomConfig(assets);
   const [avatarConfig, setAvatarConfig] = useState(initialConfig);
   const [tipState, setTipState] = useState({ visible: false, text: "", top: 0, left: 0 });
@@ -30,13 +27,6 @@ export function AvatarEditorContainer() {
       dispatch(constants.avatarConfigChanged, { avatarConfig: { ...avatarConfig, ...hoveredConfig } });
     }
     dispatch(constants.reactIsLoaded);
-  });
-
-  // TODO: Save the wave to a static image, or actually do some interesting animation with it.
-  useEffect(async () => {
-    if (canvasUrl === null) {
-      setCanvasUrl(await generateWave());
-    }
   });
 
   function updateAvatarConfig(newConfig) {
@@ -135,7 +125,7 @@ export function AvatarEditorContainer() {
             }}
           />
         ),
-        rightPanel: <AvatarPreviewContainer {...{ thumbnailMode, canvasUrl }} />,
+        rightPanel: <AvatarPreviewContainer {...{ thumbnailMode }} />,
         buttonTip: <ButtonTip {...tipState} />,
         toolbar: <ToolbarContainer {...{ onGLBUploaded, randomizeConfig }} />,
       }}

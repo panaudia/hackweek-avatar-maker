@@ -1,13 +1,11 @@
-@import url('../assets/fonts/Poppins.css');
-
 :root {
-  --main-bg-color: white;
-  --toolbar-bg-color: #f5f5f5;
-  --primary-blue: #00a5f4;
-  --thumbnail-bg-color: lightgray;
-  --button-border-color: white;
-  --hover-border-color: lightblue;
-  --button-selected-border-color: var(--primary-blue);
+  --main-bg-color: #0f0f23;
+  --toolbar-bg-color: #0f0f23;
+  --primary-accent: #35e2d7;
+  --thumbnail-bg-color: #1a1a2e;
+  --button-border-color: #2a2a3e;
+  --hover-border-color: #25a198;
+  --button-selected-border-color: var(--primary-accent);
   --thumbnail-size: 64px;
   --border-radius: 16px;
   --thumbnail-border-size: 4px;
@@ -22,16 +20,18 @@
 
 body {
   background-color: var(--main-bg-color);
-}
-
-body {
   margin: 0;
 }
 
 * {
-  font-family: Poppins, sans-serif;
+  font-family: Quicksand, sans-serif;
   font-size: 12pt;
   box-sizing: border-box;
+  color: #f0f0f0;
+}
+
+a {
+  color: #04e5fa;
 }
 
 html,
@@ -63,7 +63,10 @@ body,
 
 #sceneContainer {
   position: relative;
-  width: 55%;
+  flex: 1;
+  margin: 32px 64px 32px 0;
+  overflow: hidden;
+  border-radius: var(--border-radius);
 }
 
 button,
@@ -87,7 +90,7 @@ label {
 }
 .categoryHeading:hover .categoryName,
 .categoryHeading:hover .chevron {
-  color: var(--primary-blue);
+  color: var(--primary-accent);
 }
 
 .categoryHeading .chevron {
@@ -115,7 +118,7 @@ label {
   margin-bottom: 16px;
   /* prevent margin collapse */
   padding-bottom: 0.1px;
-  background-color: #f4f4f4;
+  background-color: #1a1a2e;
   border-radius: var(--border-radius);
   position: relative;
   outline: none;
@@ -162,7 +165,7 @@ label {
   background-color: var(--thumbnail-bg-color);
   border-radius: var(--border-radius);
   border: var(--thumbnail-border-size) solid;
-  border-color: #f4f4f4;
+  border-color: #2a2a3e;
   background-size: contain;
 }
 
@@ -190,15 +193,19 @@ label {
 .buttonTip {
   border-radius: 6px;
   position: absolute;
-  background: var(--primary-blue);
+  background: var(--primary-accent);
   white-space: nowrap;
   padding: 3px 10px;
-  color: white;
+  color: #0f0f23;
   font-weight: bold;
   margin-top: 6px;
   transform-origin: center center;
   transform: translate(-50%, 0);
   pointer-events: none;
+}
+
+.buttonTip * {
+  color: #0f0f23;
 }
 
 .toolbar {
@@ -213,6 +220,10 @@ label {
 }
 .toolbarNotice * {
   font-size: 9pt;
+  color: #8c959b;
+}
+.toolbarNotice a {
+  color: #04e5fa;
 }
 
 .toolbarContent {
@@ -221,17 +232,18 @@ label {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  border-top: 2px solid lightgrey;
+  border-top: 2px solid #229089;
+  min-height: 70px;
 }
 
 .toolbarContent button, .toolbarContent .uploadButton {
   display: inline;
-  background-color: white;
-  border-radius: var(--border-radius);
-  border: 2px solid grey;
-  color: grey;
+  background-color: #0f0f23;
+  border-radius: 23px;
+  border: 2px solid #35e2d7;
+  color: #35e2d7;
   font-size: 10pt;
-  padding: 22px;
+  padding: 12px 22px;
   font-weight: bold;
   white-space: nowrap;
 }
@@ -239,18 +251,18 @@ label {
 .toolbarContent button:focus,
 .toolbarContent .uploadButton:hover,
 .toolbarContent .uploadButton:focus {
-  background-color: lightgrey;
+  background-color: #1a2a3e;
 }
 
 button.primary {
-  background-color: var(--primary-blue);
-  border-color: var(--primary-blue);
-  color: white;
+  background-color: #0f0f23;
+  border-color: #35e2d7;
+  color: #35e2d7;
 }
 button.primary:hover,
 button.primary:focus {
-  background-color: lightblue;
-  border-color: lightblue;
+  background-color: #1a2a3e;
+  border-color: #25a198;
 }
 
 .toolbarContent .uploadButton input {
@@ -292,21 +304,29 @@ button.primary:focus {
   margin: 10px 0;
 }
 
-@keyframes wave {
-  from { background-position-y: 0 }
-  to { background-position-y: 400px; }
+.uploadingStatus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.waveContainer {
-  position: absolute;
-  width: 60px;
-  height: 100%;
-  pointer-events: none;
-  background-repeat: repeat-y;
-  animation: wave 3s infinite;
-  animation-timing-function: cubic-bezier(.2,.52,.79,.49);
-  /* Move 1 pixel to the left to workaround rendering issue in FF linux */
-  left: -1px;
+.uploadingStatus span {
+  color: #35e2d7;
+  font-weight: bold;
+  font-size: 10pt;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #2a2a3e;
+  border-top-color: #35e2d7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 @media (min-width: 1200px) {

@@ -216,10 +216,16 @@ function descriptionForCategory(categoryName, parts) {
 function generateAssetsStructure(directory) {
   const assetFileNames = fs.readdirSync(path.resolve(directory));
 
+  console.log("assetFileNames: ", assetFileNames);
+
   const assets = {};
 
   for (const fullname of assetFileNames) {
+    if (fullname.endsWith("DS_Store")) continue;
+    console.log("fullname: ", fullname);
     const filename = fullname.substring(0, fullname.lastIndexOf("."));
+
+    console.log("filename: ", filename);
 
     let [hyphenatedCategory, hyphenatedName] = filename.split("_");
     category = hyphenatedCategory
@@ -315,5 +321,8 @@ const result = `export default ${JSON.stringify(assets, null, 2)};`;
 fs.writeFileSync("./src/assets.js", result);
 
 function capitalize(str) {
+  console.log("*****************");
+  console.log(str);
+
   return str[0].toUpperCase() + str.substring(1);
 }

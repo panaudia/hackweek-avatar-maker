@@ -3790,51 +3790,11 @@ export default {
         "matchRandomizationToNull": true
       },
       {
-        "value": "torso_style-1-tshirt-1-hubs-black",
-        "displayName": "Style 1 Tshirt 1 Hubs Black",
+        "value": "torso_style-1-tshirt-3dmax_black",
+        "displayName": "Style 1 Tshirt 3dmax",
         "description": {
           "Type": "style-1",
-          "Outfit": "tshirt-1-hubs-black"
-        }
-      },
-      {
-        "value": "torso_style-1-tshirt-1-hubs-gray",
-        "displayName": "Style 1 Tshirt 1 Hubs Gray",
-        "description": {
-          "Type": "style-1",
-          "Outfit": "tshirt-1-hubs-gray"
-        }
-      },
-      {
-        "value": "torso_style-1-tshirt-1-hubs-light-gray",
-        "displayName": "Style 1 Tshirt 1 Hubs Light Gray",
-        "description": {
-          "Type": "style-1",
-          "Outfit": "tshirt-1-hubs-light-gray"
-        }
-      },
-      {
-        "value": "torso_style-1-tshirt-1-hubs-white",
-        "displayName": "Style 1 Tshirt 1 Hubs White",
-        "description": {
-          "Type": "style-1",
-          "Outfit": "tshirt-1-hubs-white"
-        }
-      },
-      {
-        "value": "torso_style-1-tshirt-1-moz",
-        "displayName": "Style 1 Tshirt 1 Moz",
-        "description": {
-          "Type": "style-1",
-          "Outfit": "tshirt-1-moz"
-        }
-      },
-      {
-        "value": "torso_style-1-tshirt-1-union-jack",
-        "displayName": "Style 1 Tshirt 1 Union Jack",
-        "description": {
-          "Type": "style-1",
-          "Outfit": "tshirt-1-union-jack"
+          "Outfit": "tshirt-3dmax_black"
         }
       },
       {
@@ -3846,11 +3806,75 @@ export default {
         }
       },
       {
+        "value": "torso_style-1-tshirt-aurora_black",
+        "displayName": "Style 1 Tshirt Aurora",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-aurora_black"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-b8_blue",
+        "displayName": "Style 1 Tshirt B8",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-b8_blue"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-endpoint_black",
+        "displayName": "Style 1 Tshirt Endpoint",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-endpoint_black"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-falcons_white",
+        "displayName": "Style 1 Tshirt Falcons",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-falcons_white"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-faze_red",
+        "displayName": "Style 1 Tshirt Faze",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-faze_red"
+        }
+      },
+      {
         "value": "torso_style-1-tshirt-furia_black",
         "displayName": "Style 1 Tshirt Furia",
         "description": {
           "Type": "style-1",
           "Outfit": "tshirt-furia_black"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-fut_black",
+        "displayName": "Style 1 Tshirt Fut",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-fut_black"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-g2_red",
+        "displayName": "Style 1 Tshirt G2",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-g2_red"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-liquid_blue",
+        "displayName": "Style 1 Tshirt Liquid",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-liquid_blue"
         }
       },
       {
@@ -3886,19 +3910,11 @@ export default {
         }
       },
       {
-        "value": "torso_style-1-tshirt-pride01",
-        "displayName": "Style 1 Tshirt Pride01",
+        "value": "torso_style-1-tshirt-parivision_black",
+        "displayName": "Style 1 Tshirt Parivision",
         "description": {
           "Type": "style-1",
-          "Outfit": "tshirt-pride01"
-        }
-      },
-      {
-        "value": "torso_style-1-tshirt-pride02",
-        "displayName": "Style 1 Tshirt Pride02",
-        "description": {
-          "Type": "style-1",
-          "Outfit": "tshirt-pride02"
+          "Outfit": "tshirt-parivision_black"
         }
       },
       {
@@ -3907,6 +3923,14 @@ export default {
         "description": {
           "Type": "style-1",
           "Outfit": "tshirt-pride03"
+        }
+      },
+      {
+        "value": "torso_style-1-tshirt-spirit_black",
+        "displayName": "Style 1 Tshirt Spirit",
+        "description": {
+          "Type": "style-1",
+          "Outfit": "tshirt-spirit_black"
         }
       },
       {
@@ -3976,43 +4000,11 @@ export default {
         }
       },
       {
-        "value": "torso_style-2-tshirt-1-hubs-black",
-        "displayName": "Style 2 Tshirt 1 Hubs Black",
+        "value": "torso_style-2-tshirt-3dmax_black",
+        "displayName": "Style 2 Tshirt 3dmax",
         "description": {
           "Type": "style-2",
-          "Outfit": "tshirt-1-hubs-black"
-        }
-      },
-      {
-        "value": "torso_style-2-tshirt-1-hubs-gray",
-        "displayName": "Style 2 Tshirt 1 Hubs Gray",
-        "description": {
-          "Type": "style-2",
-          "Outfit": "tshirt-1-hubs-gray"
-        }
-      },
-      {
-        "value": "torso_style-2-tshirt-1-hubs-light-gray",
-        "displayName": "Style 2 Tshirt 1 Hubs Light Gray",
-        "description": {
-          "Type": "style-2",
-          "Outfit": "tshirt-1-hubs-light-gray"
-        }
-      },
-      {
-        "value": "torso_style-2-tshirt-1-hubs-white",
-        "displayName": "Style 2 Tshirt 1 Hubs White",
-        "description": {
-          "Type": "style-2",
-          "Outfit": "tshirt-1-hubs-white"
-        }
-      },
-      {
-        "value": "torso_style-2-tshirt-1-moz",
-        "displayName": "Style 2 Tshirt 1 Moz",
-        "description": {
-          "Type": "style-2",
-          "Outfit": "tshirt-1-moz"
+          "Outfit": "tshirt-3dmax_black"
         }
       },
       {
@@ -4024,11 +4016,75 @@ export default {
         }
       },
       {
+        "value": "torso_style-2-tshirt-aurora_black",
+        "displayName": "Style 2 Tshirt Aurora",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-aurora_black"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-b8_blue",
+        "displayName": "Style 2 Tshirt B8",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-b8_blue"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-endpoint_black",
+        "displayName": "Style 2 Tshirt Endpoint",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-endpoint_black"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-falcons_white",
+        "displayName": "Style 2 Tshirt Falcons",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-falcons_white"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-faze_red",
+        "displayName": "Style 2 Tshirt Faze",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-faze_red"
+        }
+      },
+      {
         "value": "torso_style-2-tshirt-furia_black",
         "displayName": "Style 2 Tshirt Furia",
         "description": {
           "Type": "style-2",
           "Outfit": "tshirt-furia_black"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-fut_black",
+        "displayName": "Style 2 Tshirt Fut",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-fut_black"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-g2_red",
+        "displayName": "Style 2 Tshirt G2",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-g2_red"
+        }
+      },
+      {
+        "value": "torso_style-2-tshirt-liquid_blue",
+        "displayName": "Style 2 Tshirt Liquid",
+        "description": {
+          "Type": "style-2",
+          "Outfit": "tshirt-liquid_blue"
         }
       },
       {
@@ -4064,19 +4120,11 @@ export default {
         }
       },
       {
-        "value": "torso_style-2-tshirt-pride01",
-        "displayName": "Style 2 Tshirt Pride01",
+        "value": "torso_style-2-tshirt-parivision_black",
+        "displayName": "Style 2 Tshirt Parivision",
         "description": {
           "Type": "style-2",
-          "Outfit": "tshirt-pride01"
-        }
-      },
-      {
-        "value": "torso_style-2-tshirt-pride02",
-        "displayName": "Style 2 Tshirt Pride02",
-        "description": {
-          "Type": "style-2",
-          "Outfit": "tshirt-pride02"
+          "Outfit": "tshirt-parivision_black"
         }
       },
       {
@@ -4088,11 +4136,11 @@ export default {
         }
       },
       {
-        "value": "torso_style-2-tshirt-union-jack",
-        "displayName": "Style 2 Tshirt Union Jack",
+        "value": "torso_style-2-tshirt-spirit_black",
+        "displayName": "Style 2 Tshirt Spirit",
         "description": {
           "Type": "style-2",
-          "Outfit": "tshirt-union-jack"
+          "Outfit": "tshirt-spirit_black"
         }
       },
       {
@@ -4127,21 +4175,24 @@ export default {
           "combat-vest-red",
           "sport-coat-1-dark",
           "sport-coat-1-gray",
-          "tshirt-1-hubs-black",
-          "tshirt-1-hubs-gray",
-          "tshirt-1-hubs-light-gray",
-          "tshirt-1-hubs-white",
-          "tshirt-1-moz",
-          "tshirt-1-union-jack",
+          "tshirt-3dmax_black",
           "tshirt-astralis_black",
+          "tshirt-aurora_black",
+          "tshirt-b8_blue",
+          "tshirt-endpoint_black",
+          "tshirt-falcons_white",
+          "tshirt-faze_red",
           "tshirt-furia_black",
+          "tshirt-fut_black",
+          "tshirt-g2_red",
+          "tshirt-liquid_blue",
           "tshirt-mongolz_black",
           "tshirt-mouz_black",
           "tshirt-mouz_white",
           "tshirt-navi_black",
-          "tshirt-pride01",
-          "tshirt-pride02",
+          "tshirt-parivision_black",
           "tshirt-pride03",
+          "tshirt-spirit_black",
           "tshirt-vitality_yellow",
           "tshirt1-reactor",
           "ugly-christmas-1",
@@ -4149,8 +4200,7 @@ export default {
           "blouse-1-purple",
           "tshirt-1-baby-unicorn",
           "tshirt-1-heart-animated",
-          "tshirt-1-heart",
-          "tshirt-union-jack"
+          "tshirt-1-heart"
         ]
       }
     }
@@ -4638,11 +4688,6 @@ export default {
       {
         "value": "accessory_duck-floaty",
         "displayName": "Duck Floaty"
-      },
-      {
-        "value": "accessory_face-mask-1-animated",
-        "displayName": "Face Mask 1 Animated",
-        "randomizationWeight": 0.5
       },
       {
         "value": "accessory_headband-cat-ears-1",

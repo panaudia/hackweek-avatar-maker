@@ -12,6 +12,7 @@ import {
   findChildrenByType,
 } from "./utils";
 import { renderThumbnail, renderFullAvatarThumbnail } from "./render-thumbnail";
+import { dispatch } from "./dispatch";
 import { combine } from "./mesh-combination";
 import { getMaterialInfo } from "./get-material-info";
 import { urlFor } from "./url-for";
@@ -439,6 +440,8 @@ function tick(time) {
         mixer.setTime(0);
       });
 
+      dispatch(constants.avatarUploading);
+
       Promise.all([
         exportAvatar(state.avatarGroup),
         renderFullAvatarThumbnail(state.renderer, state.scene, state.avatarGroup)
@@ -471,6 +474,17 @@ function tick(time) {
           });
         } catch (error) {
           console.error("Failed to save avatar config", error);
+        }
+
+        if (window.__returnUrl) {
+          window.location.href = window.__returnUrl;
+        } else {
+          const referrer = document.referrer;
+          if (referrer && new URL(referrer).origin === window.location.origin) {
+            window.location.href = referrer;
+          } else {
+            window.location.href = "/";
+          }
         }
       });
 

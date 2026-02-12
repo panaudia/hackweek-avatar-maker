@@ -1,41 +1,43 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Toolbar } from "./Toolbar";
-import { UploadButton } from "./UploadButton";
-import { MoreMenu } from "./MoreMenu";
 import { dispatch } from "../dispatch";
 import constants from "../constants";
-
-function dispatchResetView() {
-  dispatch(constants.resetView);
-}
 
 function dispatchUseAvatar() {
   dispatch(constants.useAvatar);
 }
 
 export function ToolbarContainer({ onGLBUploaded, randomizeConfig }) {
+  const [uploading, setUploading] = useState(false);
+
+  useEffect(() => {
+    function onUploading() {
+      setUploading(true);
+    }
+    document.addEventListener(constants.avatarUploading, onUploading);
+    return () => document.removeEventListener(constants.avatarUploading, onUploading);
+  }, []);
+
   return (
     <Toolbar>
       <div className="toolbarContent">
-        <span className="appName">Hackweek Avatar Maker</span>
-        {/*<MoreMenu*/}
-        {/*  items={*/}
-        {/*    <>*/}
-        {/*      <UploadButton onGLBUploaded={onGLBUploaded} />*/}
-        {/*      <a href="https://github.com/mozilla/hackweek-avatar-maker" target="_blank">*/}
-        {/*        GitHub*/}
-        {/*      </a>*/}
-        {/*    </>*/}
-        {/*  }*/}
-        {/*></MoreMenu>*/}
-        <button onClick={randomizeConfig}>Randomize avatar</button>
-        <button onClick={dispatchResetView}>Reset camera view</button>
-        <button onClick={dispatchUseAvatar} className="primary">
-          Use avatar
-        </button>
+        <span className="appName">Choose Your Avatar</span>
+        {uploading ? (
+          <div className="uploadingStatus">
+            <div className="spinner"></div>
+            <span>Updating Avatar...</span>
+          </div>
+        ) : (
+          <>
+            <button onClick={randomizeConfig}>Randomize avatar</button>
+            <button onClick={dispatchUseAvatar} className="primary">
+              Use avatar
+            </button>
+          </>
+        )}
       </div>
       <div className="toolbarNotice">
-        <span>The 3D models used in this app are ©2020-2022 by individual <a href="https://www.mozilla.org" target="_blank" >mozilla.org</a> contributors.
+        <span>Built with <a href="https://github.com/mozilla/hackweek-avatar-maker" target="_blank">Hackweek Avatar Maker</a>. The 3D models used in this app are ©2020-2022 by individual <a href="https://www.mozilla.org" target="_blank" >mozilla.org</a> contributors.
           Content available under a <a href="https://www.mozilla.org/en-US/foundation/licensing/website-content/" target="_blank" >Creative Commons license</a>.</span>
       </div>
     </Toolbar>

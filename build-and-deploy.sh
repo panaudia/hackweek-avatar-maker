@@ -16,9 +16,9 @@ rm -f "$HAM_STATIC"/*.js "$HAM_STATIC"/*.js.map "$HAM_STATIC"/*.txt "$HAM_STATIC
 echo "Copying dist to $HAM_STATIC..."
 cp "$HAM_DIR"/dist/* "$HAM_STATIC/"
 
-# Find the new filenames
+# Find the new filenames (main bundle + vendor chunk with any numeric prefix)
 MAIN_JS=$(basename "$(ls "$HAM_STATIC"/main-*.js | grep -v '\.map$')")
-VENDOR_JS=$(basename "$(ls "$HAM_STATIC"/779-*.js | grep -v '\.map$')")
+VENDOR_JS=$(basename "$(ls "$HAM_STATIC"/[0-9]*-*.js | grep -v '\.map$')")
 
 echo "Updating template references..."
 echo "  main:   $MAIN_JS"
@@ -26,6 +26,6 @@ echo "  vendor: $VENDOR_JS"
 
 # Update the script tags in the template
 sed -i '' "s|js/ham/main-[^'\"]*\.js|js/ham/$MAIN_JS|g" "$TEMPLATE"
-sed -i '' "s|js/ham/779-[^'\"]*\.js|js/ham/$VENDOR_JS|g" "$TEMPLATE"
+sed -i '' "s|js/ham/[0-9]*-[^'\"]*\.js|js/ham/$VENDOR_JS|g" "$TEMPLATE"
 
 echo "Done!"

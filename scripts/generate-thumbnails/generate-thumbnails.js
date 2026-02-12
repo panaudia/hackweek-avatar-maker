@@ -5,6 +5,8 @@ import puppeteer from "puppeteer";
 import yargs from "yargs/yargs";
 import { hideBin } from "yargs/helpers";
 import promptSync from "prompt-sync";
+
+
 const prompt = promptSync();
 
 import options from "./options";
